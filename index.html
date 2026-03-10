@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Bot</title>
+    <!-- jQuery (required for chessboard.js) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Chessboard CSS -->
+    <link rel="stylesheet"
+      href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css"
+      integrity="sha384-q94+BZtLrkL1/ohfjR8c6L+A6qzNH9R2hBLwyoAfu3i/WCvQjzL2RQJ3uNHDISdU"
+      crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="chess-container">
+            <div class="spare-pieces-top"></div>
+            <div id="board" style="width: 400px"></div>
+            <div class="spare-pieces-bottom"></div>
+        </div>
+        
+        <div class="controls-container">
+            <div class="main-buttons">
+                <button id="startPosBtn">Start Pos</button>
+                <button id="setFenBtn">Set FEN</button>
+                <button id="clearBtn">Clear</button>
+                <button id="flipBtn">Flip</button>
+
+            </div>
+
+            <div class="fen-container">
+                <label for="fenInput">FEN:</label>
+                <input type="text" id="fenInput" class="fen-input">
+            </div>
+
+            <div class="move-controls">
+                <div class="turn-container">
+                    <div class="radio-group">
+                        <input type="radio" id="whiteMove" name="turn" checked>
+                        <label for="whiteMove">White to move</label>
+                        <input type="radio" id="blackMove" name="turn">
+                        <label for="blackMove">Black to move</label>
+                    </div>
+                </div>
+
+                <div class="castling-container">
+                    <div class="castling-group">
+                        <input type="checkbox" id="whiteOO" checked>
+                        <label for="whiteOO">White O-O</label>
+                        <input type="checkbox" id="whiteOOO" checked>
+                        <label for="whiteOOO">White O-O-O</label>
+                    </div>
+                    <div class="castling-group">
+                        <input type="checkbox" id="blackOO" checked>
+                        <label for="blackOO">Black O-O</label>
+                        <input type="checkbox" id="blackOOO" checked>
+                        <label for="blackOOO">Black O-O-O</label>
+                    </div>
+                </div>
+
+                <button id="calculateBtn" class="calculate-btn">Calculate position</button>
+
+                <div class="move-options">
+                    <div class="radio-group">
+                        <input type="radio" id="showMove" name="moveAction" checked>
+                        <label for="showMove">Show move</label>
+                        <input type="radio" id="makeMove" name="moveAction">
+                        <label for="makeMove">Make move</label>
+                    </div>
+                </div>
+
+                <div class="analysis-info">
+                    <div class="info-row">
+                        <span>Best Move:</span>
+                        <input type="text" id="bestMove" readonly>
+                        <span>Score:</span>
+                        <input type="text" id="score" readonly>
+                        <span>Depth:</span>
+                        <input type="text" id="depth" readonly>
+                    </div>
+                    <div class="info-row">
+                        <span>PV:</span>
+                        <input type="text" id="pv" readonly class="pv-input">
+                    </div>
+                    <div class="info-row">
+                        <span>Time to think (seconds):</span>
+                        <input type="number" id="thinkTime" value="1" min="1" max="60">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        This page is powered by 
+        <a href="https://github.com/oakmac/chessboardjs">chessboard.js</a>,
+        <a href="https://github.com/jhlywa/chess.js">chess.js</a> and
+        <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a>.
+    </div>
+
+    <!-- Chess.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    
+    <!-- Chessboard.js -->
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+
+    <!-- Our chess logic -->
+    <script src="script.js"></script>
+</body>
+</html> 
